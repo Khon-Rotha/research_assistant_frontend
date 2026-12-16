@@ -41,18 +41,33 @@ function resolvePreferredLocale(request: NextRequest): AppLocale {
   return DEFAULT_LOCALE;
 }
 
+function isCrossOriginApi(requestHostname: string): boolean {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!apiUrl) return false;
+  try {
+    return new URL(apiUrl).hostname !== requestHostname;
+  } catch {
+    return false;
+  }
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const urlLocale = extractLocaleFromPathname(pathname);
   const activeLocale: AppLocale = urlLocale ?? resolvePreferredLocale(request);
   const logicalPath = stripLocalePrefix(pathname);
 
+  // When the API is hosted on a different domain (e.g. Vercel frontend -> Render backend),
+  // HTTP-only session cookies belong to the API domain and are not sent to the frontend server.
+  // In that topology, client-side AuthGuard verifies the session via GET /auth/me with credentials.
+  const crossOriginApi = isCrossOriginApi(request.nextUrl.hostname);
+
   const hasAccessCookie = Boolean(request.cookies.get(ACCESS_COOKIE_NAME)?.value);
   const hasRefreshCookie = Boolean(request.cookies.get(REFRESH_COOKIE_NAME)?.value);
   const hasAnySessionCookie = hasAccessCookie || hasRefreshCookie;
 
-  // 1. Protect authenticated routes in both locales (and unprefixed direct hits)
-  if (isProtectedPath(logicalPath) && !hasAnySessionCookie) {
+  // 1. Protect authenticated routes in both locales (same-host deployments only)
+  if (!crossOriginApi && isProtectedPath(logicalPath) && !hasAnySessionCookie) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = `/${activeLocale}/login`;
     loginUrl.search = "";
@@ -64,7 +79,7 @@ export function proxy(request: NextRequest) {
   }
 
   // 2. Redirect already-authenticated users away from guest-only auth pages
-  if (GUEST_ONLY_PATHS.has(logicalPath) && hasAccessCookie) {
+  if (!crossOriginApi && GUEST_ONLY_PATHS.has(logicalPath) && hasAccessCookie) {
     const dashboardUrl = request.nextUrl.clone();
     dashboardUrl.pathname = `/${activeLocale}/dashboard`;
     dashboardUrl.search = "";

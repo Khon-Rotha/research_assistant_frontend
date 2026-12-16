@@ -43,7 +43,7 @@
     },
     "errors": {
       "generic": "Something went wrong. Please try again.",
-      "network": "Unable to reach the backend API. Confirm FastAPI is running on http://localhost:8000."
+      "network": "Unable to reach the backend API. Please check your connection and try again."
     }
   },
   "nav": {
