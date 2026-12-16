@@ -1,0 +1,906 @@
+{
+  "metadata": {
+    "titleDefault": "Research Assistant — AI Evidence Workspace",
+    "titleTemplate": "%s | Research Assistant",
+    "description": "Autonomous single-agent AI research platform for planning investigations, searching live web sources, synthesizing evidence, and generating cited Markdown, PDF & DOCX reports in English and Khmer."
+  },
+  "common": {
+    "brandName": "Research Assistant",
+    "brandTagline": "AI Evidence Workspace",
+    "language": "Language",
+    "selectLanguage": "Select language",
+    "english": "English",
+    "khmer": "ភាសាខ្មែរ",
+    "toggleTheme": "Toggle light and dark theme",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "processing": "Processing...",
+    "close": "Close",
+    "closeDialog": "Close dialog",
+    "retry": "Retry",
+    "save": "Save",
+    "saved": "Saved",
+    "open": "Open",
+    "delete": "Delete",
+    "previous": "Previous",
+    "next": "Next",
+    "viewAll": "View all",
+    "backToHome": "Back to Home",
+    "researcherFallback": "Researcher",
+    "status": {
+      "pending": "Pending",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "reportLanguage": {
+      "auto": "Auto-detect from topic",
+      "en": "English",
+      "km": "Khmer (ភាសាខ្មែរ)",
+      "shortEn": "EN",
+      "shortKm": "KM"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "network": "Unable to reach the backend API. Confirm FastAPI is running on http://localhost:8000."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "newResearch": "New Research",
+    "research": "Research",
+    "report": "Report",
+    "history": "Research History",
+    "reports": "Saved Reports",
+    "library": "Knowledge Library",
+    "chat": "Knowledge Chat",
+    "sources": "Sources",
+    "settings": "Settings",
+    "profile": "Profile",
+    "accountProfile": "Account Profile",
+    "workspaceSettings": "Workspace Settings",
+    "productLandingPage": "Product Landing Page",
+    "signOut": "Sign Out",
+    "signingOut": "Signing out...",
+    "signedOutToast": "Signed out successfully.",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "mainNavigation": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "quickSearchPlaceholder": "Search research...",
+    "quickSearchAria": "Quick search research sessions",
+    "notificationsAria": "Research activity notifications",
+    "recentActivity": "Recent Activity",
+    "noRecentActivity": "No research sessions yet. Start a new research task to see live updates here.",
+    "updatedRelative": "Updated {time}",
+    "userProfileMenuAria": "User profile menu",
+    "groups": {
+      "overview": "Overview",
+      "research": "Research",
+      "knowledge": "Knowledge & Chat",
+      "workspace": "Workspace"
+    }
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How It Works",
+      "workflow": "Workflow",
+      "signIn": "Sign In",
+      "dashboard": "Dashboard",
+      "getStarted": "Get Started"
+    },
+    "hero": {
+      "badge": "Evidence-Based AI Research Platform",
+      "titlePrefix": "Turn complex topics into",
+      "titleSuffix": "in minutes.",
+      "typedPhrases": [
+        "cited research reports",
+        "evidence-backed insights",
+        "academic PDF & DOCX reports"
+      ],
+      "description": "Research Assistant plans your investigation, searches live web sources, extracts readable articles, synthesizes evidence without inventing facts, and exports structured Markdown, PDF, and DOCX reports with clickable references.",
+      "startResearch": "Start Research",
+      "openDashboard": "Open Dashboard",
+      "trustLocalModel": "Local Ollama (Qwen3) + Tavily Search",
+      "trustCitations": "Traceable [1], [2] Source Citations",
+      "trustExport": "Bilingual PDF & DOCX Export"
+    },
+    "pipeline": {
+      "header": "Live Research Agent Pipeline",
+      "badgeReady": "Report Ready",
+      "badgeRunning": "Single-Agent Loop",
+      "exampleLabel": "Example Topic",
+      "exampleTopic": "Retrieval-Augmented Generation: Vector vs Hybrid Search",
+      "queued": "Queued",
+      "footerNote": "Every claim maps to verified source URLs",
+      "stages": {
+        "plan": {
+          "title": "Research plan & queries generated",
+          "meta": "6 subtopics · 5 targeted queries",
+          "done": "Done",
+          "active": "Planning"
+        },
+        "search": {
+          "title": "Web sources discovered & validated",
+          "meta": "5 unique public URLs via Tavily",
+          "done": "Done",
+          "active": "Searching"
+        },
+        "extract": {
+          "title": "Article extraction & synthesis",
+          "meta": "Citations [1]–[5] verified",
+          "done": "Done",
+          "active": "Reading"
+        },
+        "report": {
+          "title": "Structured Markdown, PDF & DOCX ready",
+          "meta": "Bilingual formatted exports",
+          "done": "Ready",
+          "active": "Rendering"
+        }
+      }
+    },
+    "features": {
+      "badge": "Capabilities",
+      "typedHeadings": [
+        "Built for rigorous, transparent research",
+        "Backed by verifiable web sources",
+        "Designed for evidence-first teams"
+      ],
+      "subtitle": "Designed like a commercial research platform — every step from planning to PDF & DOCX export is inspectable, bounded, and grounded in real retrieved sources.",
+      "items": {
+        "planning": {
+          "title": "Structured Research Planning",
+          "description": "Transforms any topic into a clear objective, focused research questions, subtopics, and targeted web search queries before gathering sources."
+        },
+        "discovery": {
+          "title": "Real-Time Web Discovery",
+          "description": "Queries live web results via Tavily, normalizes metadata, validates URLs, and deduplicates overlapping references."
+        },
+        "extraction": {
+          "title": "Safe Article Extraction",
+          "description": "Reads public webpages with SSRF protection, strips navigation noise, and isolates external text from agent instructions."
+        },
+        "reasoning": {
+          "title": "Iterative Agent Reasoning",
+          "description": "Follows an explicit PLAN → ACT → OBSERVE → EVALUATE loop with bounded iterations, duplicate guards, and coverage checks."
+        },
+        "citations": {
+          "title": "Traceable Citations",
+          "description": "Grounds every major finding in numbered [1], [2] references linked directly back to retrieved source URLs."
+        },
+        "export": {
+          "title": "Publication-Ready PDF & DOCX Export",
+          "description": "Generates comprehensive Markdown reports, multi-page PDFs, and editable DOCX documents in English and Khmer with tables and citations."
+        }
+      }
+    },
+    "howItWorks": {
+      "badge": "How It Works",
+      "typedHeadings": [
+        "From topic to verified report in four steps",
+        "Plan, search, extract, and synthesize",
+        "Full source traceability from start to export"
+      ],
+      "stepPrefix": "STEP {step}",
+      "steps": {
+        "s1": {
+          "title": "Define Your Topic",
+          "description": "Enter a research question in English or Khmer, preview the agent's research plan, and choose your source depth and report language."
+        },
+        "s2": {
+          "title": "Autonomous Investigation",
+          "description": "The research agent dynamically searches the web, reads relevant pages, and evaluates evidence coverage."
+        },
+        "s3": {
+          "title": "Evidence Synthesis",
+          "description": "Collected sources are analyzed section-by-section for key concepts, trade-offs, conflicts, and research gaps with verified citations."
+        },
+        "s4": {
+          "title": "Review & Export",
+          "description": "Read the structured report, inspect every original source, copy Markdown, or download the formatted PDF and DOCX."
+        }
+      }
+    },
+    "workflow": {
+      "badge": "Agent Architecture",
+      "typedHeadings": [
+        "Transparent Single-Agent Research Loop",
+        "PLAN → ACT → OBSERVE → EVALUATE → REPORT",
+        "Iterative reasoning grounded in real evidence"
+      ],
+      "subtitle": "Rather than guessing from memory, the agent iteratively plans, chooses registered tools, observes extracted articles, and checks completion criteria before synthesizing your final report.",
+      "cta": "Launch Research Workspace",
+      "clickHint": "Click any phase to inspect",
+      "phases": {
+        "plan": {
+          "label": "PLAN",
+          "detail": "Questions, subtopics & search strategy",
+          "summary": "Decomposes broad research topics into scoped objectives, key concepts, subtopics, and targeted search queries."
+        },
+        "act": {
+          "label": "ACT",
+          "detail": "Select web_search or web_reader",
+          "summary": "Dynamically selects allowlisted tools via JSON schema validation with duplicate-query and SSRF protection."
+        },
+        "observe": {
+          "label": "OBSERVE",
+          "detail": "Collect & extract clean evidence",
+          "summary": "Stores deduplicated sources, extracts full webpage text without JS execution, and maps passages to questions."
+        },
+        "evaluate": {
+          "label": "EVALUATE",
+          "detail": "Check coverage & gaps",
+          "summary": "Verifies explicit completion criteria—source count, full pages read, and unanswered questions—before finishing."
+        },
+        "report": {
+          "label": "REPORT",
+          "detail": "Cited Markdown, PDF & DOCX",
+          "summary": "Synthesizes section-by-section with inline citation checks, quality validation, and bilingual PDF/DOCX export."
+        }
+      }
+    }
+  },
+  "auth": {
+    "securityFooter": "Protected with Argon2id password hashing, HTTP-only sessions, and CSRF verification.",
+    "verifyingSession": "Verifying your session...",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "strength": {
+      "label": "Password strength",
+      "tooWeak": "Too weak",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong",
+      "reqLength": "8+ characters",
+      "reqUpper": "Uppercase letter",
+      "reqLower": "Lowercase letter",
+      "reqNumber": "Number",
+      "reqSpecial": "Special character"
+    },
+    "validation": {
+      "passwordMin": "Password must be at least 8 characters long.",
+      "passwordMax": "Password must not exceed 128 characters.",
+      "passwordUpper": "Include at least one uppercase letter.",
+      "passwordLower": "Include at least one lowercase letter.",
+      "passwordNumber": "Include at least one number.",
+      "passwordSpecial": "Include at least one special character.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Password is required.",
+      "fullNameMin": "Full name must be at least 2 characters.",
+      "fullNameMax": "Full name must not exceed 120 characters.",
+      "confirmPasswordRequired": "Please confirm your password.",
+      "passwordsMismatch": "Passwords do not match.",
+      "tokenInvalid": "A valid reset token is required.",
+      "confirmNewPasswordRequired": "Please confirm your new password.",
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordsMismatch": "New passwords do not match.",
+      "newPasswordMustDiffer": "New password must be different from your current password."
+    },
+    "login": {
+      "title": "Sign in to your account",
+      "description": "Enter your credentials to access your research sessions, sources, and reports.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "rememberMe": "Keep me signed in for 7 days on this device",
+      "submit": "Sign In",
+      "submitting": "Signing in...",
+      "welcomeBackToast": "Welcome back, {name}.",
+      "errorFallback": "Invalid email or password. Please try again.",
+      "noAccount": "New to Research Assistant?",
+      "createAccount": "Create an account",
+      "loading": "Loading sign-in form..."
+    },
+    "register": {
+      "title": "Create your account",
+      "description": "Start running evidence-based AI research and generating structured reports.",
+      "fullNameLabel": "Full name",
+      "fullNamePlaceholder": "Dr. Ada Lovelace",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Create a strong password",
+      "confirmPasswordLabel": "Confirm password",
+      "confirmPasswordPlaceholder": "Repeat your password",
+      "submit": "Create Account",
+      "submitting": "Creating account...",
+      "welcomeToast": "Account created! Welcome, {name}.",
+      "errorFallback": "Unable to create your account. Please check your details.",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "loading": "Loading registration form..."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "Enter the email address associated with your account to request a single-use reset link.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "submit": "Send Reset Instructions",
+      "submitting": "Sending request...",
+      "errorFallback": "Unable to process your request right now.",
+      "processedTitle": "Request processed",
+      "haveToken": "Have a reset token?",
+      "returnToSignIn": "Return to Sign In",
+      "backToSignIn": "Back to Sign In"
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "description": "Enter a strong new password. All previous sessions will be signed out for security.",
+      "tokenLabel": "Reset token",
+      "tokenPlaceholder": "Paste your single-use reset token",
+      "newPasswordLabel": "New password",
+      "newPasswordPlaceholder": "Enter a strong new password",
+      "confirmPasswordLabel": "Confirm new password",
+      "confirmPasswordPlaceholder": "Repeat your new password",
+      "submit": "Reset Password",
+      "submitting": "Resetting password...",
+      "errorFallback": "Unable to reset password. Your link may have expired.",
+      "backToSignIn": "Back to Sign In",
+      "loading": "Loading password reset form..."
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {name}",
+    "backendOnline": "Backend Online",
+    "backendUnreachable": "Backend Unreachable",
+    "welcomeDescription": "Launch an autonomous research session, track agent progress in real time, and review cited reports backed by verified web sources.",
+    "newResearch": "New Research",
+    "stats": {
+      "totalSessions": "Total Research Sessions",
+      "totalSessionsHelper": "All persisted investigations",
+      "completedReports": "Completed Reports",
+      "completedReportsHelper": "Ready to view & export PDF/DOCX",
+      "sourcesCollected": "Sources Collected",
+      "sourcesCollectedHelper": "Validated external URLs",
+      "activeTasks": "Active Research Tasks",
+      "activeTasksRunning": "Agent currently running",
+      "activeTasksIdle": "No active background runs"
+    },
+    "recentActivity": {
+      "title": "Recent Research Activity",
+      "description": "Latest research sessions persisted in PostgreSQL.",
+      "emptyTitle": "No research sessions yet",
+      "emptyDescription": "Start your first investigation to see live progress, collected sources, and generated PDF & DOCX reports here.",
+      "startNew": "Start New Research",
+      "sourcesCount": "{count} source(s)",
+      "iterationCount": "Iteration {current}/{max}",
+      "viewReport": "View Report",
+      "viewDetails": "View Details"
+    },
+    "quickStart": {
+      "title": "Quick Start Suggestions",
+      "description": "Pick an example topic to pre-fill the research workspace.",
+      "topics": {
+        "aiEdu": {
+          "category": "Education AI",
+          "title": "Benefits and Challenges of Artificial Intelligence in Education",
+          "description": "Personalized learning, teacher workload reduction, student privacy, and ethical governance."
+        },
+        "aiHealth": {
+          "category": "Medical AI",
+          "title": "Artificial Intelligence in Healthcare",
+          "description": "Clinical decision support, diagnostic imaging models, regulatory safety, and hospital adoption."
+        },
+        "llm": {
+          "category": "Foundation Models",
+          "title": "Latest Large Language Model Developments",
+          "description": "Reasoning architectures, long-context retrieval, open-weight benchmarks, and inference efficiency."
+        },
+        "energy": {
+          "category": "Clean Tech",
+          "title": "Renewable Energy Technologies",
+          "description": "Grid-scale battery storage, next-generation photovoltaics, and green hydrogen economics."
+        }
+      }
+    }
+  },
+  "research": {
+    "new": {
+      "title": "New Research Workspace",
+      "subtitle": "Configure your research topic and parameters. The AI Research Agent will plan queries, collect live sources, extract articles, and build a cited report in English or Khmer.",
+      "briefTitle": "Research Brief",
+      "briefDescription": "Provide a clear topic or question in English or Khmer. You can preview the structured plan first or launch the full background research immediately.",
+      "topicLabel": "Research Topic or Question",
+      "topicPlaceholder": "e.g., Research the benefits and challenges of artificial intelligence in education",
+      "topicHint": "Enter your question in English or Khmer. With Auto-detect enabled, the report language matches your topic automatically.",
+      "objectiveLabel": "Research Objective & Focus Instructions",
+      "optional": "(Optional)",
+      "objectivePlaceholder": "Optional: specify target audience, geographic scope, time frame, or key questions to prioritize...",
+      "reportLanguageLabel": "Report Language",
+      "reportLanguageHint": "Auto-detect generates a Khmer report for Khmer topics and an English report for English topics, or choose explicitly.",
+      "detectedPreview": "Detected from topic: {lang}",
+      "depthLabel": "Research Depth",
+      "depthSourcesBadge": "{count} sources",
+      "depths": {
+        "quick": {
+          "label": "Quick",
+          "summary": "Fast overview with ~3 high-signal sources."
+        },
+        "standard": {
+          "label": "Standard",
+          "summary": "Balanced depth and citation coverage (~5 sources)."
+        },
+        "comprehensive": {
+          "label": "Comprehensive",
+          "summary": "Thorough multi-source synthesis (~10 sources)."
+        }
+      },
+      "maxSourcesLabel": "Maximum Number of Sources",
+      "maxSourcesHint": "Between 1 and 25 validated web sources.",
+      "generatePdfTitle": "Export PDF Report",
+      "generatePdfDesc": "Automatically generate a formatted PDF alongside Markdown & DOCX.",
+      "generatePdfAria": "Generate PDF report",
+      "previewPlan": "Preview Research Plan",
+      "generatingPlan": "Generating Plan...",
+      "startResearch": "Start Research",
+      "startingResearch": "Starting Research...",
+      "planSuccessToast": "Research plan generated by Ollama.",
+      "planErrorFallback": "Failed to generate research plan.",
+      "runSuccessToast": "Research session started. Redirecting to live progress...",
+      "runErrorFallback": "Could not start research session.",
+      "preview": {
+        "title": "Generated Research Plan Preview",
+        "validatedBadge": "Validated by Planner",
+        "questions": "Research Questions",
+        "queries": "Planned Search Queries",
+        "sections": "Expected Report Sections"
+      },
+      "validation": {
+        "topicMin": "Research topic must be at least 3 characters.",
+        "topicMax": "Research topic must be under 500 characters.",
+        "objectiveMax": "Additional instructions must be under 1000 characters.",
+        "maxSourcesInt": "Must be a whole number.",
+        "maxSourcesMin": "Minimum 1 source.",
+        "maxSourcesMax": "Maximum 25 sources."
+      },
+      "loading": "Loading research workspace..."
+    },
+    "progress": {
+      "backToHistory": "Back to Research History",
+      "loadErrorTitle": "Unable to load research session",
+      "loadErrorFallback": "This research session could not be found.",
+      "backToHistoryBtn": "Back to History",
+      "cancelResearch": "Cancel Research",
+      "exportPdf": "Export PDF",
+      "exportDocx": "Export DOCX",
+      "openFullReport": "Open Full Report",
+      "waitingUpdates": "Waiting for updates...",
+      "iteration": "Iteration {current}/{max}",
+      "started": "Started: {time}",
+      "lastUpdated": "Last updated: {time}",
+      "sessionError": "Session Error:",
+      "stagesTitle": "Agent Research Stages",
+      "stagesDescription": "Live pipeline state synced via backend polling (every 3 seconds while running).",
+      "stages": {
+        "planning": {
+          "title": "Planning Research",
+          "description": "Defining the research objective and core questions for the topic."
+        },
+        "queries": {
+          "title": "Generating Search Queries",
+          "description": "Formulating targeted web queries aligned with the research plan."
+        },
+        "searching": {
+          "title": "Searching the Web",
+          "description": "Retrieving, validating, and deduplicating authoritative web sources via Tavily."
+        },
+        "reading": {
+          "title": "Reading Web Pages",
+          "description": "Safely fetching and extracting readable article text from collected URLs."
+        },
+        "analyzing": {
+          "title": "Analyzing Sources",
+          "description": "Evaluating source coverage, evidence quality, and remaining research gaps."
+        },
+        "synthesizing": {
+          "title": "Synthesizing Findings",
+          "description": "Connecting key findings and comparative insights to traceable citations."
+        },
+        "reporting": {
+          "title": "Generating Research Report",
+          "description": "Rendering the structured Markdown, PDF, and DOCX reports."
+        }
+      },
+      "collectedSourcesTitle": "Collected Sources",
+      "collectedSourcesDesc": "Verified web pages persisted for this session.",
+      "sourcesPending": "Sources are saved as the agent completes web collection and synthesis.",
+      "sourcesEmpty": "No external sources were persisted for this session.",
+      "scoreBadge": "Score {score}%",
+      "openSourceAria": "Open {title} in new tab",
+      "planTitle": "Research Plan",
+      "planDesc": "Questions and search queries generated by the Planner.",
+      "questionsCount": "Questions ({count})",
+      "searchQueries": "Search Queries",
+      "activityLogTitle": "Research Activity Log",
+      "activityLogDesc": "Observed status updates returned by the backend API.",
+      "waitingEntries": "Waiting for status entries...",
+      "iterationNum": "Iteration {num}",
+      "createdLog": "Research session created and queued in PostgreSQL.",
+      "planReadyLog": "Research plan ready ({questions} questions, {queries} search queries).",
+      "errorPrefix": "Error: {message}",
+      "cancelDialogTitle": "Cancel active research?",
+      "cancelDialogDesc": "The research agent will stop at the next safe checkpoint. Any partial progress will not produce a final report.",
+      "cancelConfirm": "Cancel Research",
+      "cancelToast": "Cancellation requested for this research session.",
+      "cancelErrorFallback": "Failed to cancel research session.",
+      "reportLanguageBadge": "Report: {lang}"
+    },
+    "sessionReport": {
+      "notAvailableTitle": "Report not available yet",
+      "notAvailableFallback": "The research session may still be running or did not complete report generation.",
+      "viewProgress": "View Session Progress",
+      "backToSession": "Back to Session Details"
+    }
+  },
+  "reports": {
+    "title": "Saved Reports",
+    "subtitle": "Browse, bookmark, open, and export generated research reports in Markdown, PDF, and DOCX.",
+    "allTab": "All Reports ({count})",
+    "bookmarkedTab": "Bookmarked ({count})",
+    "filterPlaceholder": "Filter reports by title or topic...",
+    "filterAria": "Filter reports",
+    "loadErrorFallback": "Unable to load reports.",
+    "emptyBookmarkedTitle": "No bookmarked reports yet",
+    "emptyBookmarkedDesc": "Click Save on any report to bookmark it for quick access.",
+    "emptyAllTitle": "No generated reports yet",
+    "emptyAllDesc": "Run a research session to generate a structured Markdown, PDF, and DOCX report.",
+    "viewAllReports": "View All Reports",
+    "startResearch": "Start Research",
+    "defaultBadge": "Research Report",
+    "bookmarkAria": "Bookmark report",
+    "removeBookmarkAria": "Remove bookmark",
+    "created": "Created",
+    "lastUpdated": "Last Updated",
+    "sourcesCited": "Sources Cited",
+    "pdf": "PDF",
+    "docx": "DOCX",
+    "deleteAria": "Delete report {title}",
+    "deleteDialogTitle": "Delete report?",
+    "deleteDialogDesc": "Are you sure you want to permanently delete \"{title}\"?",
+    "deleteConfirm": "Delete Report",
+    "deletedToast": "Report deleted.",
+    "deleteErrorFallback": "Failed to delete report.",
+    "notFoundTitle": "Report not found",
+    "notFoundFallback": "This report could not be retrieved.",
+    "backToSaved": "Back to Saved Reports",
+    "viewer": {
+      "badge": "Research Report",
+      "verifiedSources": "{count} Verified Source(s)",
+      "generatedAt": "Generated {time}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copiedToast": "Report Markdown copied to clipboard.",
+      "copyErrorToast": "Unable to access clipboard in this browser context.",
+      "markdown": "Markdown",
+      "markdownDownloadedToast": "Markdown report downloaded.",
+      "save": "Save",
+      "saved": "Saved",
+      "bookmarkAddedToast": "Report saved to bookmarks.",
+      "bookmarkRemovedToast": "Removed from bookmarked reports.",
+      "print": "Print",
+      "exportPdf": "Export PDF",
+      "pdfUnavailable": "PDF Unavailable",
+      "pdfUnavailableTooltip": "PDF was not generated for this report",
+      "exportDocx": "Export DOCX",
+      "jumpToRef": "Jump to reference [{num}]",
+      "referencesTitle": "Verified Source References",
+      "referencesDesc": "Original web sources retrieved during this research session. Click any inline citation [1], [2] above to highlight its source here.",
+      "sourcesBadge": "{count} Sources",
+      "noSourcesAttached": "No external source records were attached to this report.",
+      "published": "Published {date}",
+      "relevance": "Relevance {score}%",
+      "visit": "Visit",
+      "onThisReport": "On This Report",
+      "sessionMetadata": "Session Metadata",
+      "statusLabel": "Status",
+      "languageLabel": "Language",
+      "sourcesLabel": "Sources",
+      "pdfExportLabel": "PDF Export",
+      "docxExportLabel": "DOCX Export",
+      "ready": "Ready",
+      "notGenerated": "Not generated",
+      "viewSessionProgress": "View Session Progress",
+      "chatWithReport": "Chat with Report",
+      "openFullChat": "Open Full Chat"
+    }
+  },
+  "history": {
+    "title": "Research History",
+    "subtitle": "Search, filter, sort, inspect progress, or manage past research sessions.",
+    "searchPlaceholder": "Search by research topic...",
+    "searchAria": "Search research history",
+    "filterStatusAria": "Filter by status",
+    "allStatuses": "All Statuses",
+    "filterDateAria": "Filter by date",
+    "anyDate": "Any Date",
+    "last24h": "Last 24 hours",
+    "last7d": "Last 7 days",
+    "last30d": "Last 30 days",
+    "sortAria": "Sort research history",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "sortSources": "Most sources",
+    "loadErrorFallback": "Could not load research history.",
+    "emptyTitle": "No matching research sessions",
+    "emptyDescription": "Try broadening your search or start a new research investigation.",
+    "startNew": "Start New Research",
+    "colTopic": "Research Topic",
+    "colStatus": "Status",
+    "colLanguage": "Language",
+    "colSources": "Sources",
+    "colCreated": "Created",
+    "colActions": "Actions",
+    "viewReport": "View Report",
+    "progress": "Progress",
+    "deleteAria": "Delete {topic}",
+    "paginationSummary": "Page {page} of {totalPages} ({total} total sessions)",
+    "deleteDialogTitle": "Delete research session?",
+    "deleteDialogDesc": "This will permanently delete \"{topic}\" along with its collected sources and generated reports.",
+    "deleteConfirm": "Delete Session",
+    "deletedToast": "Research session deleted.",
+    "deleteErrorFallback": "Failed to delete research session."
+  },
+  "sources": {
+    "title": "Collected Sources",
+    "subtitle": "Explore all validated external webpages gathered across your research sessions.",
+    "searchPlaceholder": "Search by title or domain...",
+    "searchAria": "Search collected sources",
+    "loadErrorFallback": "Unable to load research sources.",
+    "emptyTitle": "No sources collected yet",
+    "emptyDescription": "Sources retrieved via Tavily Search and Web Reader during research runs will appear here.",
+    "startResearch": "Start Research",
+    "relevance": "Relevance {score}%",
+    "sessionPrefix": "Session: {topic}",
+    "addedDate": "Added {date}",
+    "extractedText": "Extracted Text",
+    "openSite": "Open Site",
+    "publishedDate": "Published {date}",
+    "noExtractedText": "No extracted article text available for this source.",
+    "visitOriginal": "Visit Original Website"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your language preference, account profile, research defaults, theme, and inspect backend service health.",
+    "manageAccount": "Manage Account & Password",
+    "languageCard": {
+      "title": "Language & Localization",
+      "description": "Choose your preferred interface language. Changes apply immediately and are saved to your account.",
+      "interfaceLanguage": "Interface Language",
+      "savedToast": "Language preference updated."
+    },
+    "profileCard": {
+      "title": "Profile Settings",
+      "description": "Local workspace display preferences.",
+      "displayName": "Display Name",
+      "email": "Email Address",
+      "role": "Title / Role",
+      "validationDisplayName": "Display name must be at least 2 characters.",
+      "validationEmail": "Enter a valid email address.",
+      "validationRole": "Role must be at least 2 characters."
+    },
+    "preferencesCard": {
+      "title": "Research Preferences",
+      "description": "Default parameters pre-filled when opening the New Research workspace.",
+      "defaultDepth": "Default Research Depth",
+      "defaultMaxSources": "Default Maximum Sources",
+      "defaultReportLanguage": "Default AI Report Language",
+      "generatePdfTitle": "Generate PDF by Default",
+      "generatePdfDesc": "Automatically request PDF generation alongside Markdown & DOCX for new sessions.",
+      "generatePdfAria": "Generate PDF by default",
+      "notificationsTitle": "Toast Notifications",
+      "notificationsDesc": "Show confirmation alerts when research tasks start or finish.",
+      "notificationsAria": "Enable notifications",
+      "resetDefaults": "Reset Defaults",
+      "savePreferences": "Save Preferences",
+      "savedToast": "Workspace settings saved.",
+      "resetToast": "Preferences reset to defaults."
+    },
+    "themeCard": {
+      "title": "Appearance & Theme",
+      "description": "Choose between Light, Dark, or your operating system theme.",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "healthCard": {
+      "title": "Backend Connectivity",
+      "connectedTo": "Connected to",
+      "refresh": "Refresh",
+      "refreshToast": "Refreshing backend service health...",
+      "fastapi": "FastAPI Backend",
+      "ollama": "Ollama LLM",
+      "tavily": "Tavily Search",
+      "unreachable": "Unreachable",
+      "unavailable": "Unavailable",
+      "apiKeyMissing": "API key missing"
+    },
+    "resetDialog": {
+      "title": "Reset workspace preferences?",
+      "description": "This restores your profile name, default depth, report language, and source limits to their initial defaults.",
+      "confirm": "Reset Defaults"
+    },
+    "profilePage": {
+      "backToSettings": "Back to Settings",
+      "title": "Account Profile",
+      "subtitle": "Manage your personal account details, language preference, and password security.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "memberSince": "Member since {date}",
+      "cookieSession": "HTTP-only cookie session",
+      "personalInfoTitle": "Personal Information",
+      "personalInfoDesc": "Update the name and email address associated with your Research Assistant account.",
+      "fullName": "Full name",
+      "emailAddress": "Email address",
+      "saveProfile": "Save Profile",
+      "profileUpdatedToast": "Profile updated successfully.",
+      "profileErrorFallback": "Failed to update profile.",
+      "securityTitle": "Password & Security",
+      "securityDesc": "Updating your password immediately revokes refresh sessions on all other devices.",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm new password",
+      "updatePassword": "Update Password",
+      "passwordUpdatedToast": "Password updated successfully. All other sessions have been signed out.",
+      "passwordErrorFallback": "Failed to update password."
+    }
+  },
+  "rag": {
+    "docStatus": {
+      "uploading": "Uploading",
+      "processing": "Processing",
+      "indexing": "Indexing",
+      "ready": "Ready",
+      "failed": "Failed"
+    },
+    "citations": {
+      "sourcesCount": "{count} Grounded Citation(s)",
+      "webSourcesCount": "{count} Web Resource(s)",
+      "pageShort": "p. {page}",
+      "page": "Page {page}",
+      "section": "Section",
+      "chunkRef": "Chunk #{index}",
+      "matchScore": "{score}% match",
+      "originalSources": "Original Report Sources",
+      "jumpToSection": "Jump to section",
+      "openReport": "Open report",
+      "openDocument": "Open document",
+      "openWebSource": "Open source"
+    },
+    "library": {
+      "title": "Knowledge Library",
+      "subtitle": "Manage indexed AI research reports and your uploaded PDF, DOCX, and TXT documents for RAG chat.",
+      "uploadButton": "Upload Document",
+      "chatWithSelected": "Chat with Selected ({count})",
+      "tabs": {
+        "all": "All Sources",
+        "reports": "Research Reports",
+        "documents": "Uploaded Documents"
+      },
+      "searchPlaceholder": "Search documents or reports by name...",
+      "refresh": "Refresh library",
+      "emptyTitle": "No knowledge sources yet",
+      "emptyDescription": "Upload a PDF, DOCX, or TXT file or generate a research report to start chatting with grounded citations.",
+      "startResearchButton": "Start Research",
+      "selectForChat": "Select source for combined chat",
+      "badgeReport": "Research Report",
+      "chunksCount": "{count} chunk(s)",
+      "pagesCount": "{count} page(s)",
+      "uploadedAt": "Added {time}",
+      "viewDetails": "Inspect document details and chunks",
+      "details": "Details",
+      "reindex": "Re-index",
+      "chat": "Chat",
+      "uploadModalTitle": "Upload Knowledge Document",
+      "uploadModalDescription": "Upload a PDF, DOCX, or TXT file (up to {maxMb} MB). Text will be extracted, chunked, and embedded locally with Ollama.",
+      "dropzoneTitle": "Click to choose or drag and drop a file",
+      "dropzoneHint": "Supported: PDF, DOCX, TXT · Max {maxMb} MB",
+      "displayNameLabel": "Display name (optional)",
+      "displayNamePlaceholder": "e.g., Q3 Healthcare AI Study",
+      "uploading": "Uploading...",
+      "uploadConfirm": "Upload & Index",
+      "unsupportedFileError": "Unsupported file format. Only PDF, DOCX, and TXT files are allowed.",
+      "emptyFileError": "The selected file is empty.",
+      "fileTooLargeError": "File exceeds the maximum allowed size of {maxMb} MB.",
+      "chooseFileFirst": "Please choose a file to upload.",
+      "uploadStartedToast": "Document uploaded and queued for indexing.",
+      "duplicateUploadToast": "This exact document is already in your Knowledge Library.",
+      "uploadFailedToast": "Document upload failed.",
+      "deletedToast": "Document and its embeddings were deleted.",
+      "deleteErrorToast": "Failed to delete document.",
+      "reindexStartedToast": "Re-indexing started.",
+      "reindexErrorToast": "Failed to re-index document.",
+      "indexedChunksPreview": "Indexed Chunk Previews",
+      "noChunksYet": "No indexed chunks are available for this document yet.",
+      "deleteConfirmTitle": "Delete knowledge source?",
+      "deleteConfirmDescription": "Are you sure you want to permanently remove \"{name}\" and all of its vector chunks?"
+    },
+    "chat": {
+      "pageTitle": "Knowledge Chat",
+      "pageSubtitle": "Ask questions across your generated research reports and uploaded documents.",
+      "title": "RAG Research Chat",
+      "reportChatTitle": "Chat with Research Report",
+      "indexingReport": "Indexing report...",
+      "sourcesTab": "Sources",
+      "historyTab": "History",
+      "filterSourcesPlaceholder": "Filter knowledge sources...",
+      "selectAllReady": "Select all ready ({count})",
+      "clearSelection": "Clear",
+      "noKnowledgeSources": "No indexed documents or reports yet.",
+      "goToLibrary": "Open Knowledge Library",
+      "reportsCategory": "Research Reports",
+      "documentsCategory": "Uploaded Documents",
+      "chunksCount": "{count} chunks",
+      "newChat": "New Chat",
+      "noHistory": "No previous chat sessions yet.",
+      "filterHistoryPlaceholder": "Search chat history...",
+      "noMatchingHistory": "No matching conversations.",
+      "showMoreHistory": "Show more ({count})",
+      "showLessHistory": "Show fewer",
+      "messagesCount": "{count} msg(s)",
+      "deleteConversation": "Delete conversation",
+      "activeSources": "Active sources",
+      "selectSourcesPrompt": "Select one or more ready knowledge sources on the left to start chatting.",
+      "clearChat": "Clear Chat",
+      "emptyTitle": "Ask anything about your selected knowledge",
+      "emptyDescription": "Answers are generated locally by Ollama (Qwen3:4b) strictly from retrieved pgvector chunks with clickable citations.",
+      "emptyReportTitle": "Ask questions about this research report",
+      "emptyReportDescription": "Explore findings, limitations, methodology, or specific sections — every answer links back to the exact report section.",
+      "starters": {
+        "reportFindings": "What are the main findings of this report?",
+        "reportLimitations": "What are the key disadvantages and limitations?",
+        "reportSummarize": "Summarize this report concisely.",
+        "reportEvidence": "Which sources support the main conclusion?",
+        "docSummarize": "Summarize the key points across the selected documents.",
+        "docKeyPoints": "What are the most important findings or takeaways?",
+        "docCompare": "Compare the main perspectives across these sources.",
+        "docRisks": "What risks, challenges, or limitations are mentioned?"
+      },
+      "copied": "Copied",
+      "copyAnswer": "Copy",
+      "researchThisTopic": "Research this topic",
+      "answerFromWeb": "Answer",
+      "answerFromWebTooltip": "Automatically search the web and answer with resources",
+      "searchingWebAndGenerating": "Searching the web for relevant resources...",
+      "webSourcesFoundGenerating": "Found {count} web resource(s) — generating grounded answer...",
+      "webAnswerError": "Unable to search the web and generate an answer. Please verify Tavily and Ollama are configured.",
+      "webAnswerBadge": "Web Search Answer",
+      "groundedAnswerBadge": "Grounded Answer",
+      "reasoningLabel": "Reasoning",
+      "thinkingNow": "Thinking...",
+      "showReasoning": "Show",
+      "hideReasoning": "Hide",
+      "finalAnswerLabel": "Final Answer",
+      "usedSourcesCount": "{count} source(s)",
+      "sourceDepth": {
+        "label": "Sources",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "lowHint": "Fastest response",
+        "mediumHint": "Balanced speed & depth",
+        "highHint": "Deep multi-source synthesis"
+      },
+      "copiedToast": "Answer copied to clipboard.",
+      "copyErrorToast": "Unable to copy answer.",
+      "retrievingAndGenerating": "Searching vector embeddings and generating grounded answer...",
+      "inputPlaceholder": "Ask a question in English or Khmer about your selected sources...",
+      "reportInputPlaceholder": "Ask a question in English or Khmer about this report...",
+      "send": "Send",
+      "composerHint": "Press Enter to send · Shift+Enter for new line · Powered locally",
+      "selectSourceWarning": "Please select at least one ready document or report first.",
+      "genericError": "Unable to generate a grounded response. Verify Ollama is running.",
+      "sessionDeletedToast": "Conversation cleared.",
+      "sessionDeleteErrorToast": "Failed to delete conversation.",
+      "clearConfirmTitle": "Clear conversation?",
+      "clearConfirmDescription": "This will permanently delete this chat session and all of its messages."
+    }
+  }
+}

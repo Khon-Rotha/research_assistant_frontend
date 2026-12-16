@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-active, var(--font-google-sans), "Google Sans", Arial, Helvetica, sans-serif);
+
+  --color-brand-primary: var(--color-primary);
+  --color-brand-primary-hover: var(--color-primary-hover);
+  --color-brand-primary-light: var(--color-primary-light);
+  --color-brand-primary-fg: var(--color-primary-foreground);
+
+  --color-brand-secondary: var(--color-secondary);
+  --color-brand-secondary-hover: var(--color-secondary-hover);
+  --color-brand-secondary-light: var(--color-secondary-light);
+  --color-brand-secondary-fg: var(--color-secondary-foreground);
+
+  --color-brand-accent: var(--color-accent);
+  --color-brand-accent-hover: var(--color-accent-hover);
+  --color-brand-accent-light: var(--color-accent-light);
+  --color-brand-accent-fg: var(--color-accent-foreground);
+
+  --color-bg-app: var(--color-background);
+  --color-bg-surface: var(--color-surface);
+  --color-bg-muted: var(--color-surface-muted);
+  --color-bg-input: var(--color-input-bg);
+
+  --color-fg-primary: var(--color-text-primary);
+  --color-fg-secondary: var(--color-text-secondary);
+  --color-fg-disabled: var(--color-disabled);
+  --color-border-subtle: var(--color-border);
+
+  --color-semantic-success: var(--color-success);
+  --color-semantic-success-light: var(--color-success-light);
+  --color-semantic-warning: var(--color-warning);
+  --color-semantic-warning-light: var(--color-warning-light);
+  --color-semantic-error: var(--color-error);
+  --color-semantic-error-light: var(--color-error-light);
+  --color-semantic-info: var(--color-info);
+  --color-semantic-info-light: var(--color-info-light);
+}
+
+/* Bilingual Typography System */
+.font-en {
+  --font-active: var(--font-google-sans), "Google Sans", Arial, Helvetica, sans-serif;
+  font-family: var(--font-active);
+}
+
+.font-km {
+  --font-active: var(--font-kantumruy-pro), "Kantumruy Pro", var(--font-battambang), "Battambang", var(--font-google-sans), sans-serif;
+  font-family: var(--font-active);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-active, var(--font-google-sans), "Google Sans", Arial, Helvetica, sans-serif);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang="km"] {
+    --font-active: var(--font-kantumruy-pro), "Kantumruy Pro", var(--font-battambang), "Battambang", var(--font-google-sans), sans-serif;
+    line-height: 1.75;
+  }
+
+  html[lang="km"] h1,
+  html[lang="km"] h2,
+  html[lang="km"] h3,
+  html[lang="km"] h4 {
+    letter-spacing: 0 !important;
+    line-height: 1.48;
+  }
+
+  html[lang="km"] button,
+  html[lang="km"] a,
+  html[lang="km"] input,
+  html[lang="km"] textarea,
+  html[lang="km"] select {
+    line-height: 1.65;
+  }
+
+  html[lang="km"] .uppercase {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  body {
+    font-family: inherit;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+/* Research report reading typography */
+.report-prose {
+  color: var(--color-text-primary);
+  line-height: 1.75;
+  font-size: 0.985rem;
+}
+
+html[lang="km"] .report-prose,
+.report-prose[lang="km"] {
+  font-family: var(--font-kantumruy-pro), "Kantumruy Pro", var(--font-battambang), "Battambang", sans-serif;
+  line-height: 1.95;
+  font-size: 1rem;
+}
+
+.report-prose h1 {
+  font-size: 1.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--color-text-primary);
+}
+
+html[lang="km"] .report-prose h1,
+.report-prose[lang="km"] h1 {
+  letter-spacing: 0;
+  line-height: 1.48;
+}
+
+.report-prose h2 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+html[lang="km"] .report-prose h2,
+.report-prose[lang="km"] h2 {
+  line-height: 1.55;
+}
+
+.report-prose h3 {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  font-weight: 600;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-primary);
+}
+
+.report-prose p {
+  margin-bottom: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.report-prose ul,
+.report-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.report-prose ul {
+  list-style-type: disc;
+}
+
+.report-prose ol {
+  list-style-type: decimal;
+}
+
+.report-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.report-prose blockquote {
+  border-left: 3px solid var(--color-primary);
+  background-color: var(--color-surface-muted);
+  padding: 0.75rem 1rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1rem 0;
+  color: var(--color-text-secondary);
+}
+
+.report-prose hr {
+  border-color: var(--color-border);
+  margin: 1.5rem 0;
+}
+
+.report-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.report-prose th,
+.report-prose td {
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+
+.report-prose th {
+  background-color: var(--color-surface-muted);
+  font-weight: 600;
+}
+
+.report-prose code {
+  background-color: var(--color-surface-muted);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.report-prose a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.report-prose a:hover {
+  color: var(--color-primary);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
