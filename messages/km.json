@@ -718,6 +718,8 @@
       "fastapi": "ម៉ាស៊ីនមេ FastAPI",
       "ollama": "ម៉ូដែល Ollama LLM",
       "tavily": "ការស្វែងរក Tavily",
+      "duckduckgo": "ការស្វែងរក DuckDuckGo",
+      "webSearch": "ការស្វែងរកលើគេហទំព័រ",
       "unreachable": "មិនអាចភ្ជាប់បាន",
       "unavailable": "មិនអាចប្រើបាន",
       "apiKeyMissing": "ខ្វះ API Key"

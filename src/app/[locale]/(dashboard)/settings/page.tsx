@@ -458,8 +458,13 @@ export default function SettingsPage() {
                 : t("healthCard.unavailable"),
             },
             {
-              label: t("healthCard.tavily"),
-              ok: Boolean(searchHealth?.reachable && !searchError),
+              label:
+                searchHealth?.provider === "duckduckgo"
+                  ? t("healthCard.duckduckgo")
+                  : searchHealth?.provider === "tavily"
+                    ? t("healthCard.tavily")
+                    : t("healthCard.webSearch"),
+              ok: Boolean(searchHealth?.status === "healthy" && !searchError),
               detail: searchHealth
                 ? searchHealth.configured
                   ? searchHealth.status

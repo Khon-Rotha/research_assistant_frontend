@@ -718,6 +718,8 @@
       "fastapi": "FastAPI Backend",
       "ollama": "Ollama LLM",
       "tavily": "Tavily Search",
+      "duckduckgo": "DuckDuckGo Search",
+      "webSearch": "Web Search",
       "unreachable": "Unreachable",
       "unavailable": "Unavailable",
       "apiKeyMissing": "API key missing"
